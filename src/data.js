@@ -71,7 +71,23 @@ const DISEASES = [
   prevent:["Under 6: parent training in behavior management first","6+: medication + behavior therapy together","School accommodations (504 plan / IEP)","Coaching, routines, body doubling, movement breaks (like this app!)"],
   numbers:[["Data source","National Survey of Children's Health (NSCH)"],["Diagnosis","DSM-5 criteria; symptoms in 2+ settings before age 12"]],
   watch:"Medication shortages and adult diagnosis trends are hot topics.",
-  links:[["CDC ADHD","https://www.cdc.gov/adhd/"],["CHADD","https://chadd.org"]]}
+  links:[["CDC ADHD","https://www.cdc.gov/adhd/"],["CHADD","https://chadd.org"]]},
+ {id:"measles", name:"Measles", emoji:"🔴", color:"#ff3b3b", type:"Vaccine-preventable virus",
+  oneLiner:"An airborne virus so contagious that up to 9 in 10 unprotected people near a sick person will catch it.",
+  facts:["Spreads through the air. The virus can stay in a room for up to 2 hours after a sick person leaves.","Contagious from 4 days before to 4 days after the rash appears.","Classic picture: high fever plus cough, runny nose and red, watery eyes (the 3 C's), then a rash that starts at the hairline and spreads down.","Can cause 'immune amnesia', wiping out protection against other germs for months to years.","The U.S. declared measles eliminated in 2000. That status is lost if one chain of spread lasts 12 months or more."],
+  triggers:["Babies too young for MMR (under 12 months)","Unvaccinated kids and adults","Pregnant people without immunity","Weakened immune systems","Kids with vitamin A deficiency or malnutrition"],
+  prevent:["MMR: dose 1 at 12–15 months, dose 2 at 4–6 years","2 doses are about 97% effective; 1 dose is about 93%","Babies 6–11 months can get an early dose before international travel or in some outbreaks (they still need the 2 regular doses)","After exposure: MMR within 72 hours, or immune globulin within 6 days for people who can't get MMR","Isolation: stay home through 4 days after the rash starts"],
+  numbers:[["R0","12–18 (herd immunity threshold ≈ 95%)"],["Complications","About 1 in 5 unvaccinated U.S. patients is hospitalized; about 1 in 1,000 kids gets brain swelling; 1–3 in 1,000 kids die"],["Case definition","Fever ≥101°F + rash + cough, runny nose or pink eye; confirm with PCR or IgM"]],
+  watch:"Live state and U.S. case counts are on the Intel tab. Even one case means a contact investigation.",
+  links:[["CDC measles cases & outbreaks","https://www.cdc.gov/measles/data-research/index.html"],["CDC measles for clinicians","https://www.cdc.gov/measles/hcp/index.html"]]},
+ {id:"pertussis", name:"Whooping Cough (Pertussis)", emoji:"😮‍💨", color:"#ffe600", type:"Vaccine-preventable bacteria",
+  oneLiner:"A bacterial infection (Bordetella pertussis) that causes violent coughing fits and can make babies stop breathing.",
+  facts:["Starts like a cold for 1–2 weeks, then coughing fits can last 10 weeks or more (the '100-day cough').","Babies may not whoop or even cough. They may just stop breathing (apnea) or turn blue.","About 1 in 3 babies under 1 who get whooping cough need hospital care.","Protection from DTaP and Tdap fades over the years, so teens and adults can catch it and pass it to babies.","Antibiotics like azithromycin treat it, and close contacts get them to prevent spread."],
+  triggers:["Babies under 2 months (too young for DTaP)","Babies who haven't finished their DTaP shots","People in the third trimester of pregnancy","People with asthma or chronic lung disease","Close contacts in homes and daycares"],
+  prevent:["Tdap during EVERY pregnancy, at 27–36 weeks. Antibodies pass to the baby.","DTaP for kids at 2, 4, 6 and 15–18 months, and 4–6 years","Tdap booster at 11–12 years; adults get Tdap if they never had it","'Cocooning': everyone around a newborn stays up to date","Antibiotics for household contacts after exposure"],
+  numbers:[["R0","About 12–17"],["Infant risk","About 1 in 100 babies hospitalized with whooping cough dies"],["Tdap in pregnancy","Prevents about 3 in 4 cases in babies under 2 months"]],
+  watch:"U.S. cases hit about 35,000 in 2024, the most since 2012. Live state counts are on the Intel tab.",
+  links:[["CDC whooping cough","https://www.cdc.gov/pertussis/"],["CDC pertussis surveillance","https://www.cdc.gov/pertussis/php/surveillance/index.html"]]}
 ];
 
 const FORMULAS = [
@@ -200,6 +216,10 @@ const DECKS = {
   ["Influenza","Airborne/droplet","Droplets & aerosols."],
   ["West Nile virus","Vector-borne","Culex mosquitoes — Philly has seasonal mosquito surveillance."]]},
  mythfact:{title:"Myth or Fact? (Vaccines)", icon:"💉", color:"#ff2e88", options:["MYTH","FACT"], cards:[
+  ["Whooping cough is just a bad cough. It's not dangerous.","MYTH","In babies it can cause pauses in breathing, pneumonia and death. About 1 in 3 infants who get it are hospitalized."],
+  ["Getting Tdap during pregnancy protects the newborn.","FACT","Mom's antibodies cross the placenta. It prevents about 3 in 4 whooping cough cases in babies under 2 months."],
+  ["Measles is basically gone in the U.S., so MMR isn't needed anymore.","MYTH","Measles comes back fast wherever vaccination drops. Check the live case counts on the Intel tab."],
+  ["Two doses of MMR are about 97% effective against measles.","FACT","One dose is about 93%. The 2nd dose catches most kids who didn't respond to the first."],
   ["Vaccines cause autism.","MYTH","Studies of millions of children (including a Danish study of 650,000+ kids) find no link."],
   ["Babies' immune systems handle thousands of germs every day.","FACT","The vaccine schedule is a tiny fraction of what babies fight daily."],
   ["The flu shot can give you the flu.","MYTH","Flu shots contain inactivated virus or a single protein — they can't cause flu."],
@@ -234,6 +254,10 @@ const WHOAMI = [
 ];
 
 const PARENT_SIMS = [
+ {parent:"I'm pregnant. Why do I need a whooping cough shot? I already had one.", opts:[
+  ["Protection fades over time, and this one is really for your baby. The antibodies you make now cross over to your baby, who can't get their own shot until 2 months. It covers the riskiest weeks.",20,"Explains the why (passive protection for the newborn) in plain words."],
+  ["It's on the schedule, so you need it.",-10,"Authority with no reason. Pregnant people want to know how it helps the baby."],
+  ["You can skip it if everyone around the baby gets one.",-15,"Not accurate. Cocooning helps, but Tdap in pregnancy gives the baby direct protection."]]},
  {parent:"I read that vaccines cause autism. I'm not risking it.", opts:[
   ["That's been debunked. You need to vaccinate.",-15,"Correct facts, but it shuts the parent down. People dig in when they feel judged."],
   ["I hear how much you love your child — I want the same thing. This is something researchers looked at really closely, across millions of kids, and they keep finding no link. Can I share what we know about what does cause autism?",20,"CASE approach: Corroborate the concern, share the science, offer to explain. Respect first, facts second."],

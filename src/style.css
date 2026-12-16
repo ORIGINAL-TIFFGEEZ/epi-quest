@@ -131,3 +131,15 @@ table.t tr.pick{background:#d9ffe9}
 details{background:#0b021c;border:3px solid #000;border-radius:14px;padding:10px 12px;margin:8px 0}
 summary{font-weight:800;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.kidtab{width:100%;border-collapse:separate;border-spacing:5px;min-width:300px}
+.kidtab th{font-family:'Bungee';font-size:15px;padding:4px}
+.kidtab td{background:#0b021c;border:3px solid #000;border-radius:12px;padding:8px 4px;text-align:center;font-weight:800;font-size:20px}
+.kidtab td.lab{text-align:left;font-size:14px;background:none;border:none;color:#fff;white-space:nowrap}
+.kidtab td.top{box-shadow:0 0 0 3px currentColor,0 0 16px currentColor}
+.kidtab small{display:block;font-size:11px;font-weight:700}
+.wwbar{display:flex;height:24px;border:3px solid #000;border-radius:10px;overflow:hidden;margin-top:4px;background:#0b021c}
+.wwbar span{display:block;height:100%}
+.callout{background:var(--yellow);color:#000;border:3px solid #000;border-radius:14px;padding:10px 12px;font-weight:700;box-shadow:4px 4px 0 #000;margin:10px 0}
+.big2{font-family:'Bungee';font-size:34px;line-height:1.1}
+.pulse{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:2px dashed #ffffff22;font-size:15px;flex-wrap:wrap}

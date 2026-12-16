@@ -67,6 +67,7 @@ home(){const q=dailyQuests();const hr=new Date().getHours();const hi=hr<12?"Good
  return `<div class="hero"><div class="bigemoji">🦠</div><div class="mini" style="color:#fff">${hi}, Tiff 👋🏾</div><div class="big">Ready to outsmart some pathogens?</div><p style="margin:8px 0 14px;max-width:560px">Short games. Big brain. Pick anything — or let the wheel decide.</p>
  <div class="row"><button class="btn" onclick="openWheel()">🎡 Spin the Wheel</button><button class="btn cyan" onclick="startGame('sprint')">⚡ 60-sec Formula Sprint</button><button class="btn lime" onclick="go('intel')">📡 Today's Intel</button></div></div>
  <div class="grid">
+ <div class="card"><h3>📡 Today's Pulse</h3><div id="pulse_home">Loading live CDC data… 🛰️</div><button class="btn sm lime" style="margin-top:8px" onclick="go('intel')">Full Intel →</button></div>
  <div class="card"><h3>🎯 Daily Quests</h3>${q.map(([k,n,t])=>{const v=Math.min(n,S.day[k]||0);return `<div class="quest ${v>=n?"done":""}"><div class="ck">${v>=n?"✓":""}</div><div class="qt" style="flex:1">${t}</div><div class="mini">${v}/${n}</div></div>`}).join("")}<p class="mini" style="margin-top:8px">New quests every day. Keep your 🔥 streak alive.</p></div>
  <div class="card"><h3>🧠 Quick Fact</h3><div id="qfact" style="font-size:18px;min-height:96px"></div><button class="btn sm violet" onclick="newFact()">Another one</button></div>
  <div class="card"><h3>🏅 Badges</h3><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">${Object.entries(BADGES).map(([k,b])=>`<div class="badge ${S.badges.includes(k)?"":"off"}" title="${b[1]}: ${b[2]}" style="padding:4px"><div class="e" style="font-size:24px">${b[0]}</div></div>`).join("")}</div><p class="mini" style="margin-top:8px">${S.badges.length}/${Object.keys(BADGES).length} unlocked · hover for details</p></div>
@@ -80,9 +81,17 @@ home(){const q=dailyQuests();const hr=new Date().getHours();const hi=hr<12?"Good
  <button class="btn sm lime" onclick="saveSettings()">Save</button><button class="btn sm ghost" onclick="resetAll()">Reset progress</button></div><p class="mini" style="margin-top:6px">Your progress saves on this device/browser.</p></div>`},
 intel(){const st=S.settings.state,c=S.settings.city;
  return `<h1 class="h1">📡 Intel Room</h1><p class="sub">What's happening in ${esc(c)}, ${esc(st)}, the U.S. and the world — live from CDC & WHO.</p>
- <div class="sec disp">Respiratory radar</div>
- <div class="grid" id="resp" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"><div class="card">Loading live CDC data… 🛰️</div></div>
- <p class="mini" style="margin-top:6px">% of all emergency department visits that were for each virus (CDC National Syndromic Surveillance Program), latest week. Arrows = CDC's trend call.</p>
+ <div class="row" style="align-items:center;gap:10px"><span class="mini" id="checked">Loading live CDC data…</span><button class="btn sm cyan" onclick="loadLive(true)">🔄 Refresh now</button></div>
+ <div class="sec disp">⚡ Daily pulse: flu · COVID · RSV</div>
+ <div class="grid" id="pulse" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"><div class="card">Loading daily CDC data… 🛰️</div></div>
+ <p class="mini" style="margin-top:6px">% of all ER visits that were for each virus, posted daily by CDC (about a 4-day lag). Arrows compare the last 7 days with the 7 days before.</p>
+ <div class="sec disp">👶 Baby & kid watch</div>
+ <div class="grid" id="kids" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"><div class="card">Loading hospital data…</div></div>
+ <div class="sec disp">🚽 Wastewater early warning</div>
+ <div class="grid" id="ww"><div class="card">Loading wastewater data…</div></div>
+ <p class="mini" style="margin-top:6px">Sewage often shows a virus rising about a week before ER visits climb. Each site gets a CDC viral activity level.</p>
+ <div class="sec disp">🔴 Comeback diseases</div>
+ <div class="grid" id="comeback" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"><div id="measles" style="display:contents"><div class="card">Loading measles data…</div></div><div id="pert" style="display:contents"><div class="card">Loading whooping cough data…</div></div></div>
  <div class="sec disp">🌍 World outbreaks</div><div class="card"><div id="who">Loading WHO Disease Outbreak News…</div></div>
  <div class="sec disp">🇺🇸 U.S. outbreaks & CDC news</div><div class="grid"><div class="card"><h3>CDC outbreak list</h3><div id="cdcout">Loading…</div></div><div class="card"><h3>CDC newsroom</h3><div id="cdcnews">Loading…</div></div></div>
  <div class="sec disp">🔗 Daily check-in links</div>
@@ -91,7 +100,7 @@ intel(){const st=S.settings.state,c=S.settings.city;
  <div class="row">${DISEASES.map(d=>`<a class="btn sm" style="background:${d.color};text-decoration:none" target="_blank" rel="noopener" href="https://news.google.com/search?q=${encodeURIComponent(d.name.replace(/ \(.*\)/,"")+" "+(d.id==="ebola"||d.id==="marburg"?"outbreak":c))}">${d.emoji} ${d.name}</a>`).join("")}</div>
  <div class="sec disp">📝 My watch notes</div>
  <div class="card"><textarea id="notes" rows="5" style="width:100%" placeholder="Jot what you noticed today (e.g., 'Flu ED visits rising in PA — mention at Thursday meeting')">${esc(S.notes||"")}</textarea><div class="row" style="margin-top:8px"><button class="btn sm lime" onclick="S.notes=$('#notes').value;save();toast('Saved ✍🏾');addXP(5)">Save notes</button></div></div>`},
-diseases(){return `<h1 class="h1">🦠 Disease Files</h1><p class="sub">Your 9 focus topics. Tap a file to open it (+10 XP the first time).</p>
+diseases(){return `<h1 class="h1">🦠 Disease Files</h1><p class="sub">Your ${DISEASES.length} focus topics. Tap a file to open it (+10 XP the first time).</p>
  <div class="grid">${DISEASES.map(d=>`<div class="card click" onclick="openDisease('${d.id}')" style="border-color:#000;background:linear-gradient(160deg,${d.color}33,var(--card) 60%)"><div class="dz">${d.emoji}</div><h3 style="color:${d.color}">${d.name}</h3><span class="tag" style="background:${d.color}">${d.type}</span><p class="mini" style="margin-top:6px">${d.oneLiner}</p>${S.read.includes(d.id)?'<div class="pill status-Done" style="position:absolute;right:12px;top:12px">✓ read</div>':""}</div>`).join("")}</div>
  <div class="sec disp">Test yourself</div><div class="grid">${GAMES.filter(g=>["whoami","transmission","memory"].includes(g.id)).map(gameCard).join("")}</div>`},
 games(){const cats=[["Epidemiology & Biostats",["sprint","outbreak","herd","design","bias","memory"]],["Program Planning & Community",["logic","smart","sem","services","prevention"]],["Diseases & Vaccines",["whoami","transmission","mythfact","parent"]]];
@@ -134,7 +143,7 @@ function setCareer(id,v){const was=S.career[id];S.career[id]=v;save();if(v!=="No
 
 /* home fact */
 function newFact(){const d=pick(DISEASES);const el=$("#qfact");if(el)el.innerHTML=`<span style="color:${d.color};font-weight:800">${d.emoji} ${d.name}:</span> ${pick(d.facts)}`}
-AFTER.home=()=>newFact();
+AFTER.home=()=>{newFact();loadPulse()};
 AFTER.formulas=()=>{const upd=f=>{const v=$$(`input[data-f="${f.id}"]`).map(i=>parseFloat(i.value));const r=$("#r_"+f.id);if(v.some(isNaN)){r.textContent="—";return}const x=f.calc(v);r.textContent=isFinite(x)?(+x.toFixed(2)).toLocaleString()+" "+f.unit:"—"};FORMULAS.forEach(upd);
  $("#flist").addEventListener("input",e=>{const f=FORMULAS.find(x=>x.id===e.target.dataset.f);if(f)upd(f)});
  $("#fcat").addEventListener("click",e=>{const c=e.target.dataset.c;if(!c)return;$$("#fcat button").forEach(b=>b.classList.toggle("on",b===e.target));$$("#flist .card").forEach(k=>k.style.display=c==="all"||k.dataset.cat===c?"":"none")})};
@@ -165,21 +174,12 @@ function openWheel(){const items=shuffle(GAMES).slice(0,8);const cols=["#ff2e88"
   setTimeout(()=>{$("#wres").textContent=items[k].icon+" "+items[k].name+"!";sfx("level");confetti(60);setTimeout(()=>startGame(items[k].id),900)},4100)}}
 
 /* ===================== INTEL LOADERS ===================== */
-const ARROW={Increasing:["▲ Increasing","#ff3b3b"],Decreasing:["▼ Decreasing","#b6ff00"],"No Change":["● No change","#ffe600"]};
-async function loadResp(){const box=$("#resp");if(!box)return;const geos=[S.settings.state,"United States"];
- try{const rows=await Promise.all(geos.map(g=>fetch(`https://data.cdc.gov/resource/rdmq-nq56.json?$limit=8&county=All&geography=${encodeURIComponent(g)}&$order=week_end%20DESC`).then(r=>r.json())));
-  box.innerHTML=rows.map((rs,i)=>{const r=rs[0];if(!r)return `<div class="card">No data for ${geos[i]}</div>`;const wk=new Date(r.week_end).toLocaleDateString(undefined,{month:"short",day:"numeric"});
-   const cell=(lab,k,tk,col)=>{const tr=ARROW[r[tk]]||[r[tk]||"",'#c9b8ff'];const series=rs.map(x=>+x[k]).reverse();const mx=Math.max(...series,.01);
-    return `<div class="stat"><div class="mini">${lab}</div><div class="n" style="color:${col}">${(+r[k]).toFixed(2)}%</div><div class="trend" style="color:${tr[1]}">${tr[0]}</div><svg viewBox="0 0 80 24" width="100%" height="24"><polyline fill="none" stroke="${col}" stroke-width="3" points="${series.map((v,j)=>`${j*80/(series.length-1)},${22-v/mx*20}`).join(" ")}"/></svg></div>`};
-   return `<div class="card" style="grid-column:span 1"><h3>${i===0?"🗺️ ":"🇺🇸 "}${geos[i]}</h3><div class="mini" style="margin-bottom:8px">Week ending ${wk}</div><div class="statgrid">${cell("COVID","percent_visits_covid","ed_trends_covid","#00ffa3")}${cell("Flu","percent_visits_influenza","ed_trends_influenza","#7c4dff")}${cell("RSV","percent_visits_rsv","ed_trends_rsv","#b6ff00")}</div></div>`}).join("")+
-   `<div class="card"><h3>🏙️ ${esc(S.settings.city)}</h3><p>County-level ED trends are often suppressed. For city data, check your local dashboard:</p>${cityLinks().slice(0,2).map(([n,u])=>`<a class="newsitem" target="_blank" rel="noopener" href="${u}">${n} ↗</a>`).join("")}</div>`;
- }catch(e){box.innerHTML=`<div class="card">Couldn't reach CDC right now (offline?). <a target="_blank" href="https://www.cdc.gov/respiratory-viruses/data/index.html">Open CDC respiratory data ↗</a></div>`}}
-const HOT=/ebola|marburg|influenza|avian|h5n1|covid|sars-cov|rsv|syncytial|measles|polio|mpox/i;
+const HOT=/ebola|marburg|influenza|avian|h5n1|covid|sars-cov|rsv|syncytial|measles|pertussis|whooping|polio|mpox/i;
 async function loadWHO(){const el=$("#who");if(!el)return;try{const j=await fetch("https://www.who.int/api/news/diseaseoutbreaknews?$top=12&$orderby=PublicationDateAndTime%20desc&$select=Title,PublicationDate,UrlName").then(r=>r.json());
  el.innerHTML=j.value.map(v=>`<a class="newsitem ${HOT.test(v.Title)?"hot":""}" target="_blank" rel="noopener" href="https://www.who.int/emergencies/disease-outbreak-news/item/${v.UrlName}"><div class="d">${new Date(v.PublicationDate).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}${HOT.test(v.Title)?" · 🔥 on your watchlist":""}</div><b>${esc(v.Title)}</b></a>`).join("")}catch(e){el.innerHTML=`Couldn't load. <a target="_blank" href="https://www.who.int/emergencies/disease-outbreak-news">Open WHO DON ↗</a>`}}
 async function loadRSS(id,url,fallback){const el=$("#"+id);if(!el)return;try{const j=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url)).then(r=>r.json());if(j.status!=="ok")throw 0;
  const tmp=document.createElement("div");el.innerHTML=j.items.sort((a,b)=>b.pubDate.localeCompare(a.pubDate)).slice(0,8).map(i=>{tmp.innerHTML=i.title;const t=tmp.textContent;tmp.innerHTML=t;return `<a class="newsitem ${HOT.test(t)?"hot":""}" target="_blank" rel="noopener" href="${esc(i.link)}"><div class="d">${i.pubDate.slice(0,10)}</div><b>${esc(tmp.textContent)}</b></a>`}).join("")}catch(e){el.innerHTML=`Couldn't load. <a target="_blank" href="${fallback}">Open on CDC ↗</a>`}}
-AFTER.intel=()=>{loadResp();loadWHO();loadRSS("cdcout","https://tools.cdc.gov/api/v2/resources/media/285676.rss","https://www.cdc.gov/outbreaks/index.html");loadRSS("cdcnews","https://tools.cdc.gov/api/v2/resources/media/132608.rss","https://www.cdc.gov/media/index.html");addXPOnce("intel",5)};
+AFTER.intel=()=>{loadLive();loadWHO();loadRSS("cdcout","https://tools.cdc.gov/api/v2/resources/media/285676.rss","https://www.cdc.gov/outbreaks/index.html");loadRSS("cdcnews","https://tools.cdc.gov/api/v2/resources/media/132608.rss","https://www.cdc.gov/media/index.html");addXPOnce("intel",5)};
 function addXPOnce(k,n){touchDay();if(S.day["once_"+k])return;S.day["once_"+k]=1;save();addXP(n)}
 
 /* boot */

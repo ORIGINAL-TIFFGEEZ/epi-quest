@@ -11,7 +11,7 @@ async def main():
         await pg.goto("file:///home/ubuntu/epi-quest/dist/EpiQuest.html"); await pg.wait_for_timeout(1500)
         await pg.screenshot(path="shots/home.png")
         for t in ["intel","diseases","games","formulas","vaccines","career"]:
-            await pg.evaluate(f"go('{t}')"); await pg.wait_for_timeout(3500 if t=="intel" else 700)
+            await pg.evaluate(f"go('{t}')"); await pg.wait_for_timeout(9000 if t=="intel" else 700)
             await pg.screenshot(path=f"shots/{t}.png",full_page=(t=="intel"))
         ids=await pg.evaluate("GAMES.map(g=>g.id)")
         for gid in ids:

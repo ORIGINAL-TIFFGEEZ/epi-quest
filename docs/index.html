@@ -136,6 +136,18 @@ table.t tr.pick{background:#d9ffe9}
 details{background:#0b021c;border:3px solid #000;border-radius:14px;padding:10px 12px;margin:8px 0}
 summary{font-weight:800;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.kidtab{width:100%;border-collapse:separate;border-spacing:5px;min-width:300px}
+.kidtab th{font-family:'Bungee';font-size:15px;padding:4px}
+.kidtab td{background:#0b021c;border:3px solid #000;border-radius:12px;padding:8px 4px;text-align:center;font-weight:800;font-size:20px}
+.kidtab td.lab{text-align:left;font-size:14px;background:none;border:none;color:#fff;white-space:nowrap}
+.kidtab td.top{box-shadow:0 0 0 3px currentColor,0 0 16px currentColor}
+.kidtab small{display:block;font-size:11px;font-weight:700}
+.wwbar{display:flex;height:24px;border:3px solid #000;border-radius:10px;overflow:hidden;margin-top:4px;background:#0b021c}
+.wwbar span{display:block;height:100%}
+.callout{background:var(--yellow);color:#000;border:3px solid #000;border-radius:14px;padding:10px 12px;font-weight:700;box-shadow:4px 4px 0 #000;margin:10px 0}
+.big2{font-family:'Bungee';font-size:34px;line-height:1.1}
+.pulse{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:2px dashed #ffffff22;font-size:15px;flex-wrap:wrap}
 </style></head><body>
 <div id="bgfx"></div><canvas id="confetti"></canvas>
 <div id="app"><header class="top" id="hdr"></header><main id="main"></main></div>
@@ -215,7 +227,23 @@ const DISEASES = [
   prevent:["Under 6: parent training in behavior management first","6+: medication + behavior therapy together","School accommodations (504 plan / IEP)","Coaching, routines, body doubling, movement breaks (like this app!)"],
   numbers:[["Data source","National Survey of Children's Health (NSCH)"],["Diagnosis","DSM-5 criteria; symptoms in 2+ settings before age 12"]],
   watch:"Medication shortages and adult diagnosis trends are hot topics.",
-  links:[["CDC ADHD","https://www.cdc.gov/adhd/"],["CHADD","https://chadd.org"]]}
+  links:[["CDC ADHD","https://www.cdc.gov/adhd/"],["CHADD","https://chadd.org"]]},
+ {id:"measles", name:"Measles", emoji:"🔴", color:"#ff3b3b", type:"Vaccine-preventable virus",
+  oneLiner:"An airborne virus so contagious that up to 9 in 10 unprotected people near a sick person will catch it.",
+  facts:["Spreads through the air. The virus can stay in a room for up to 2 hours after a sick person leaves.","Contagious from 4 days before to 4 days after the rash appears.","Classic picture: high fever plus cough, runny nose and red, watery eyes (the 3 C's), then a rash that starts at the hairline and spreads down.","Can cause 'immune amnesia', wiping out protection against other germs for months to years.","The U.S. declared measles eliminated in 2000. That status is lost if one chain of spread lasts 12 months or more."],
+  triggers:["Babies too young for MMR (under 12 months)","Unvaccinated kids and adults","Pregnant people without immunity","Weakened immune systems","Kids with vitamin A deficiency or malnutrition"],
+  prevent:["MMR: dose 1 at 12–15 months, dose 2 at 4–6 years","2 doses are about 97% effective; 1 dose is about 93%","Babies 6–11 months can get an early dose before international travel or in some outbreaks (they still need the 2 regular doses)","After exposure: MMR within 72 hours, or immune globulin within 6 days for people who can't get MMR","Isolation: stay home through 4 days after the rash starts"],
+  numbers:[["R0","12–18 (herd immunity threshold ≈ 95%)"],["Complications","About 1 in 5 unvaccinated U.S. patients is hospitalized; about 1 in 1,000 kids gets brain swelling; 1–3 in 1,000 kids die"],["Case definition","Fever ≥101°F + rash + cough, runny nose or pink eye; confirm with PCR or IgM"]],
+  watch:"Live state and U.S. case counts are on the Intel tab. Even one case means a contact investigation.",
+  links:[["CDC measles cases & outbreaks","https://www.cdc.gov/measles/data-research/index.html"],["CDC measles for clinicians","https://www.cdc.gov/measles/hcp/index.html"]]},
+ {id:"pertussis", name:"Whooping Cough (Pertussis)", emoji:"😮‍💨", color:"#ffe600", type:"Vaccine-preventable bacteria",
+  oneLiner:"A bacterial infection (Bordetella pertussis) that causes violent coughing fits and can make babies stop breathing.",
+  facts:["Starts like a cold for 1–2 weeks, then coughing fits can last 10 weeks or more (the '100-day cough').","Babies may not whoop or even cough. They may just stop breathing (apnea) or turn blue.","About 1 in 3 babies under 1 who get whooping cough need hospital care.","Protection from DTaP and Tdap fades over the years, so teens and adults can catch it and pass it to babies.","Antibiotics like azithromycin treat it, and close contacts get them to prevent spread."],
+  triggers:["Babies under 2 months (too young for DTaP)","Babies who haven't finished their DTaP shots","People in the third trimester of pregnancy","People with asthma or chronic lung disease","Close contacts in homes and daycares"],
+  prevent:["Tdap during EVERY pregnancy, at 27–36 weeks. Antibodies pass to the baby.","DTaP for kids at 2, 4, 6 and 15–18 months, and 4–6 years","Tdap booster at 11–12 years; adults get Tdap if they never had it","'Cocooning': everyone around a newborn stays up to date","Antibiotics for household contacts after exposure"],
+  numbers:[["R0","About 12–17"],["Infant risk","About 1 in 100 babies hospitalized with whooping cough dies"],["Tdap in pregnancy","Prevents about 3 in 4 cases in babies under 2 months"]],
+  watch:"U.S. cases hit about 35,000 in 2024, the most since 2012. Live state counts are on the Intel tab.",
+  links:[["CDC whooping cough","https://www.cdc.gov/pertussis/"],["CDC pertussis surveillance","https://www.cdc.gov/pertussis/php/surveillance/index.html"]]}
 ];
 
 const FORMULAS = [
@@ -344,6 +372,10 @@ const DECKS = {
   ["Influenza","Airborne/droplet","Droplets & aerosols."],
   ["West Nile virus","Vector-borne","Culex mosquitoes — Philly has seasonal mosquito surveillance."]]},
  mythfact:{title:"Myth or Fact? (Vaccines)", icon:"💉", color:"#ff2e88", options:["MYTH","FACT"], cards:[
+  ["Whooping cough is just a bad cough. It's not dangerous.","MYTH","In babies it can cause pauses in breathing, pneumonia and death. About 1 in 3 infants who get it are hospitalized."],
+  ["Getting Tdap during pregnancy protects the newborn.","FACT","Mom's antibodies cross the placenta. It prevents about 3 in 4 whooping cough cases in babies under 2 months."],
+  ["Measles is basically gone in the U.S., so MMR isn't needed anymore.","MYTH","Measles comes back fast wherever vaccination drops. Check the live case counts on the Intel tab."],
+  ["Two doses of MMR are about 97% effective against measles.","FACT","One dose is about 93%. The 2nd dose catches most kids who didn't respond to the first."],
   ["Vaccines cause autism.","MYTH","Studies of millions of children (including a Danish study of 650,000+ kids) find no link."],
   ["Babies' immune systems handle thousands of germs every day.","FACT","The vaccine schedule is a tiny fraction of what babies fight daily."],
   ["The flu shot can give you the flu.","MYTH","Flu shots contain inactivated virus or a single protein — they can't cause flu."],
@@ -378,6 +410,10 @@ const WHOAMI = [
 ];
 
 const PARENT_SIMS = [
+ {parent:"I'm pregnant. Why do I need a whooping cough shot? I already had one.", opts:[
+  ["Protection fades over time, and this one is really for your baby. The antibodies you make now cross over to your baby, who can't get their own shot until 2 months. It covers the riskiest weeks.",20,"Explains the why (passive protection for the newborn) in plain words."],
+  ["It's on the schedule, so you need it.",-10,"Authority with no reason. Pregnant people want to know how it helps the baby."],
+  ["You can skip it if everyone around the baby gets one.",-15,"Not accurate. Cocooning helps, but Tdap in pregnancy gives the baby direct protection."]]},
  {parent:"I read that vaccines cause autism. I'm not risking it.", opts:[
   ["That's been debunked. You need to vaccinate.",-15,"Correct facts, but it shuts the parent down. People dig in when they feel judged."],
   ["I hear how much you love your child — I want the same thing. This is something researchers looked at really closely, across millions of kids, and they keep finding no link. Can I share what we know about what does cause autism?",20,"CASE approach: Corroborate the concern, share the science, offer to explain. Respect first, facts second."],
@@ -553,6 +589,7 @@ home(){const q=dailyQuests();const hr=new Date().getHours();const hi=hr<12?"Good
  return `<div class="hero"><div class="bigemoji">🦠</div><div class="mini" style="color:#fff">${hi}, Tiff 👋🏾</div><div class="big">Ready to outsmart some pathogens?</div><p style="margin:8px 0 14px;max-width:560px">Short games. Big brain. Pick anything — or let the wheel decide.</p>
  <div class="row"><button class="btn" onclick="openWheel()">🎡 Spin the Wheel</button><button class="btn cyan" onclick="startGame('sprint')">⚡ 60-sec Formula Sprint</button><button class="btn lime" onclick="go('intel')">📡 Today's Intel</button></div></div>
  <div class="grid">
+ <div class="card"><h3>📡 Today's Pulse</h3><div id="pulse_home">Loading live CDC data… 🛰️</div><button class="btn sm lime" style="margin-top:8px" onclick="go('intel')">Full Intel →</button></div>
  <div class="card"><h3>🎯 Daily Quests</h3>${q.map(([k,n,t])=>{const v=Math.min(n,S.day[k]||0);return `<div class="quest ${v>=n?"done":""}"><div class="ck">${v>=n?"✓":""}</div><div class="qt" style="flex:1">${t}</div><div class="mini">${v}/${n}</div></div>`}).join("")}<p class="mini" style="margin-top:8px">New quests every day. Keep your 🔥 streak alive.</p></div>
  <div class="card"><h3>🧠 Quick Fact</h3><div id="qfact" style="font-size:18px;min-height:96px"></div><button class="btn sm violet" onclick="newFact()">Another one</button></div>
  <div class="card"><h3>🏅 Badges</h3><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">${Object.entries(BADGES).map(([k,b])=>`<div class="badge ${S.badges.includes(k)?"":"off"}" title="${b[1]}: ${b[2]}" style="padding:4px"><div class="e" style="font-size:24px">${b[0]}</div></div>`).join("")}</div><p class="mini" style="margin-top:8px">${S.badges.length}/${Object.keys(BADGES).length} unlocked · hover for details</p></div>
@@ -566,9 +603,17 @@ home(){const q=dailyQuests();const hr=new Date().getHours();const hi=hr<12?"Good
  <button class="btn sm lime" onclick="saveSettings()">Save</button><button class="btn sm ghost" onclick="resetAll()">Reset progress</button></div><p class="mini" style="margin-top:6px">Your progress saves on this device/browser.</p></div>`},
 intel(){const st=S.settings.state,c=S.settings.city;
  return `<h1 class="h1">📡 Intel Room</h1><p class="sub">What's happening in ${esc(c)}, ${esc(st)}, the U.S. and the world — live from CDC & WHO.</p>
- <div class="sec disp">Respiratory radar</div>
- <div class="grid" id="resp" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"><div class="card">Loading live CDC data… 🛰️</div></div>
- <p class="mini" style="margin-top:6px">% of all emergency department visits that were for each virus (CDC National Syndromic Surveillance Program), latest week. Arrows = CDC's trend call.</p>
+ <div class="row" style="align-items:center;gap:10px"><span class="mini" id="checked">Loading live CDC data…</span><button class="btn sm cyan" onclick="loadLive(true)">🔄 Refresh now</button></div>
+ <div class="sec disp">⚡ Daily pulse: flu · COVID · RSV</div>
+ <div class="grid" id="pulse" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"><div class="card">Loading daily CDC data… 🛰️</div></div>
+ <p class="mini" style="margin-top:6px">% of all ER visits that were for each virus, posted daily by CDC (about a 4-day lag). Arrows compare the last 7 days with the 7 days before.</p>
+ <div class="sec disp">👶 Baby & kid watch</div>
+ <div class="grid" id="kids" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"><div class="card">Loading hospital data…</div></div>
+ <div class="sec disp">🚽 Wastewater early warning</div>
+ <div class="grid" id="ww"><div class="card">Loading wastewater data…</div></div>
+ <p class="mini" style="margin-top:6px">Sewage often shows a virus rising about a week before ER visits climb. Each site gets a CDC viral activity level.</p>
+ <div class="sec disp">🔴 Comeback diseases</div>
+ <div class="grid" id="comeback" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"><div id="measles" style="display:contents"><div class="card">Loading measles data…</div></div><div id="pert" style="display:contents"><div class="card">Loading whooping cough data…</div></div></div>
  <div class="sec disp">🌍 World outbreaks</div><div class="card"><div id="who">Loading WHO Disease Outbreak News…</div></div>
  <div class="sec disp">🇺🇸 U.S. outbreaks & CDC news</div><div class="grid"><div class="card"><h3>CDC outbreak list</h3><div id="cdcout">Loading…</div></div><div class="card"><h3>CDC newsroom</h3><div id="cdcnews">Loading…</div></div></div>
  <div class="sec disp">🔗 Daily check-in links</div>
@@ -577,7 +622,7 @@ intel(){const st=S.settings.state,c=S.settings.city;
  <div class="row">${DISEASES.map(d=>`<a class="btn sm" style="background:${d.color};text-decoration:none" target="_blank" rel="noopener" href="https://news.google.com/search?q=${encodeURIComponent(d.name.replace(/ \(.*\)/,"")+" "+(d.id==="ebola"||d.id==="marburg"?"outbreak":c))}">${d.emoji} ${d.name}</a>`).join("")}</div>
  <div class="sec disp">📝 My watch notes</div>
  <div class="card"><textarea id="notes" rows="5" style="width:100%" placeholder="Jot what you noticed today (e.g., 'Flu ED visits rising in PA — mention at Thursday meeting')">${esc(S.notes||"")}</textarea><div class="row" style="margin-top:8px"><button class="btn sm lime" onclick="S.notes=$('#notes').value;save();toast('Saved ✍🏾');addXP(5)">Save notes</button></div></div>`},
-diseases(){return `<h1 class="h1">🦠 Disease Files</h1><p class="sub">Your 9 focus topics. Tap a file to open it (+10 XP the first time).</p>
+diseases(){return `<h1 class="h1">🦠 Disease Files</h1><p class="sub">Your ${DISEASES.length} focus topics. Tap a file to open it (+10 XP the first time).</p>
  <div class="grid">${DISEASES.map(d=>`<div class="card click" onclick="openDisease('${d.id}')" style="border-color:#000;background:linear-gradient(160deg,${d.color}33,var(--card) 60%)"><div class="dz">${d.emoji}</div><h3 style="color:${d.color}">${d.name}</h3><span class="tag" style="background:${d.color}">${d.type}</span><p class="mini" style="margin-top:6px">${d.oneLiner}</p>${S.read.includes(d.id)?'<div class="pill status-Done" style="position:absolute;right:12px;top:12px">✓ read</div>':""}</div>`).join("")}</div>
  <div class="sec disp">Test yourself</div><div class="grid">${GAMES.filter(g=>["whoami","transmission","memory"].includes(g.id)).map(gameCard).join("")}</div>`},
 games(){const cats=[["Epidemiology & Biostats",["sprint","outbreak","herd","design","bias","memory"]],["Program Planning & Community",["logic","smart","sem","services","prevention"]],["Diseases & Vaccines",["whoami","transmission","mythfact","parent"]]];
@@ -620,7 +665,7 @@ function setCareer(id,v){const was=S.career[id];S.career[id]=v;save();if(v!=="No
 
 /* home fact */
 function newFact(){const d=pick(DISEASES);const el=$("#qfact");if(el)el.innerHTML=`<span style="color:${d.color};font-weight:800">${d.emoji} ${d.name}:</span> ${pick(d.facts)}`}
-AFTER.home=()=>newFact();
+AFTER.home=()=>{newFact();loadPulse()};
 AFTER.formulas=()=>{const upd=f=>{const v=$$(`input[data-f="${f.id}"]`).map(i=>parseFloat(i.value));const r=$("#r_"+f.id);if(v.some(isNaN)){r.textContent="—";return}const x=f.calc(v);r.textContent=isFinite(x)?(+x.toFixed(2)).toLocaleString()+" "+f.unit:"—"};FORMULAS.forEach(upd);
  $("#flist").addEventListener("input",e=>{const f=FORMULAS.find(x=>x.id===e.target.dataset.f);if(f)upd(f)});
  $("#fcat").addEventListener("click",e=>{const c=e.target.dataset.c;if(!c)return;$$("#fcat button").forEach(b=>b.classList.toggle("on",b===e.target));$$("#flist .card").forEach(k=>k.style.display=c==="all"||k.dataset.cat===c?"":"none")})};
@@ -651,26 +696,116 @@ function openWheel(){const items=shuffle(GAMES).slice(0,8);const cols=["#ff2e88"
   setTimeout(()=>{$("#wres").textContent=items[k].icon+" "+items[k].name+"!";sfx("level");confetti(60);setTimeout(()=>startGame(items[k].id),900)},4100)}}
 
 /* ===================== INTEL LOADERS ===================== */
-const ARROW={Increasing:["▲ Increasing","#ff3b3b"],Decreasing:["▼ Decreasing","#b6ff00"],"No Change":["● No change","#ffe600"]};
-async function loadResp(){const box=$("#resp");if(!box)return;const geos=[S.settings.state,"United States"];
- try{const rows=await Promise.all(geos.map(g=>fetch(`https://data.cdc.gov/resource/rdmq-nq56.json?$limit=8&county=All&geography=${encodeURIComponent(g)}&$order=week_end%20DESC`).then(r=>r.json())));
-  box.innerHTML=rows.map((rs,i)=>{const r=rs[0];if(!r)return `<div class="card">No data for ${geos[i]}</div>`;const wk=new Date(r.week_end).toLocaleDateString(undefined,{month:"short",day:"numeric"});
-   const cell=(lab,k,tk,col)=>{const tr=ARROW[r[tk]]||[r[tk]||"",'#c9b8ff'];const series=rs.map(x=>+x[k]).reverse();const mx=Math.max(...series,.01);
-    return `<div class="stat"><div class="mini">${lab}</div><div class="n" style="color:${col}">${(+r[k]).toFixed(2)}%</div><div class="trend" style="color:${tr[1]}">${tr[0]}</div><svg viewBox="0 0 80 24" width="100%" height="24"><polyline fill="none" stroke="${col}" stroke-width="3" points="${series.map((v,j)=>`${j*80/(series.length-1)},${22-v/mx*20}`).join(" ")}"/></svg></div>`};
-   return `<div class="card" style="grid-column:span 1"><h3>${i===0?"🗺️ ":"🇺🇸 "}${geos[i]}</h3><div class="mini" style="margin-bottom:8px">Week ending ${wk}</div><div class="statgrid">${cell("COVID","percent_visits_covid","ed_trends_covid","#00ffa3")}${cell("Flu","percent_visits_influenza","ed_trends_influenza","#7c4dff")}${cell("RSV","percent_visits_rsv","ed_trends_rsv","#b6ff00")}</div></div>`}).join("")+
-   `<div class="card"><h3>🏙️ ${esc(S.settings.city)}</h3><p>County-level ED trends are often suppressed. For city data, check your local dashboard:</p>${cityLinks().slice(0,2).map(([n,u])=>`<a class="newsitem" target="_blank" rel="noopener" href="${u}">${n} ↗</a>`).join("")}</div>`;
- }catch(e){box.innerHTML=`<div class="card">Couldn't reach CDC right now (offline?). <a target="_blank" href="https://www.cdc.gov/respiratory-viruses/data/index.html">Open CDC respiratory data ↗</a></div>`}}
-const HOT=/ebola|marburg|influenza|avian|h5n1|covid|sars-cov|rsv|syncytial|measles|polio|mpox/i;
+const HOT=/ebola|marburg|influenza|avian|h5n1|covid|sars-cov|rsv|syncytial|measles|pertussis|whooping|polio|mpox/i;
 async function loadWHO(){const el=$("#who");if(!el)return;try{const j=await fetch("https://www.who.int/api/news/diseaseoutbreaknews?$top=12&$orderby=PublicationDateAndTime%20desc&$select=Title,PublicationDate,UrlName").then(r=>r.json());
  el.innerHTML=j.value.map(v=>`<a class="newsitem ${HOT.test(v.Title)?"hot":""}" target="_blank" rel="noopener" href="https://www.who.int/emergencies/disease-outbreak-news/item/${v.UrlName}"><div class="d">${new Date(v.PublicationDate).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}${HOT.test(v.Title)?" · 🔥 on your watchlist":""}</div><b>${esc(v.Title)}</b></a>`).join("")}catch(e){el.innerHTML=`Couldn't load. <a target="_blank" href="https://www.who.int/emergencies/disease-outbreak-news">Open WHO DON ↗</a>`}}
 async function loadRSS(id,url,fallback){const el=$("#"+id);if(!el)return;try{const j=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url)).then(r=>r.json());if(j.status!=="ok")throw 0;
  const tmp=document.createElement("div");el.innerHTML=j.items.sort((a,b)=>b.pubDate.localeCompare(a.pubDate)).slice(0,8).map(i=>{tmp.innerHTML=i.title;const t=tmp.textContent;tmp.innerHTML=t;return `<a class="newsitem ${HOT.test(t)?"hot":""}" target="_blank" rel="noopener" href="${esc(i.link)}"><div class="d">${i.pubDate.slice(0,10)}</div><b>${esc(tmp.textContent)}</b></a>`}).join("")}catch(e){el.innerHTML=`Couldn't load. <a target="_blank" href="${fallback}">Open on CDC ↗</a>`}}
-AFTER.intel=()=>{loadResp();loadWHO();loadRSS("cdcout","https://tools.cdc.gov/api/v2/resources/media/285676.rss","https://www.cdc.gov/outbreaks/index.html");loadRSS("cdcnews","https://tools.cdc.gov/api/v2/resources/media/132608.rss","https://www.cdc.gov/media/index.html");addXPOnce("intel",5)};
+AFTER.intel=()=>{loadLive();loadWHO();loadRSS("cdcout","https://tools.cdc.gov/api/v2/resources/media/285676.rss","https://www.cdc.gov/outbreaks/index.html");loadRSS("cdcnews","https://tools.cdc.gov/api/v2/resources/media/132608.rss","https://www.cdc.gov/media/index.html");addXPOnce("intel",5)};
 function addXPOnce(k,n){touchDay();if(S.day["once_"+k])return;S.day["once_"+k]=1;save();addXP(n)}
 
 /* boot */
 window.addEventListener("hashchange",route);
 window.addEventListener("DOMContentLoaded",()=>{touchDay();bgfx();renderHeader();route();$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()})});
+
+/* ===================== LIVE DATA (auto-refreshes every 30 min) ===================== */
+const REFRESH_MIN=30;
+const ABBR={Alabama:"AL",Alaska:"AK",Arizona:"AZ",Arkansas:"AR",California:"CA",Colorado:"CO",Connecticut:"CT",Delaware:"DE","District of Columbia":"DC",Florida:"FL",Georgia:"GA",Hawaii:"HI",Idaho:"ID",Illinois:"IL",Indiana:"IN",Iowa:"IA",Kansas:"KS",Kentucky:"KY",Louisiana:"LA",Maine:"ME",Maryland:"MD",Massachusetts:"MA",Michigan:"MI",Minnesota:"MN",Mississippi:"MS",Missouri:"MO",Montana:"MT",Nebraska:"NE",Nevada:"NV","New Hampshire":"NH","New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND",Ohio:"OH",Oklahoma:"OK",Oregon:"OR",Pennsylvania:"PA","Rhode Island":"RI","South Carolina":"SC","South Dakota":"SD",Tennessee:"TN",Texas:"TX",Utah:"UT",Vermont:"VT",Virginia:"VA",Washington:"WA","West Virginia":"WV",Wisconsin:"WI",Wyoming:"WY"};
+const VIR={Flu:{col:"#a78bff",emoji:"🤒"},COVID:{col:"#00ffa3",emoji:"😷"},RSV:{col:"#b6ff00",emoji:"👶"}};
+const LC={};let LAST_CHECK=0;
+function cached(k,fn){const c=LC[k];if(c&&Date.now()-c.t<REFRESH_MIN*6e4)return c.p;const p=fn().catch(e=>{delete LC[k];throw e});LC[k]={t:Date.now(),p};return p}
+function clearLive(){for(const k in LC)delete LC[k]}
+const soda=(id,q)=>fetch(`https://data.cdc.gov/resource/${id}.json?$query=${encodeURIComponent(q)}`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const daysAgo=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+const fmtD=d=>d?new Date(String(d).slice(0,10)+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"}):"—";
+const sq=s=>String(s).replace(/"/g,"");
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
+const num=n=>isFinite(n)?(+n).toLocaleString():"—";
+function spark(vals,col,h=26){vals=vals.filter(v=>isFinite(v));if(vals.length<2)return"";const mx=Math.max(...vals,.01),n=vals.length;
+ return `<svg viewBox="0 0 100 ${h}" width="100%" height="${h}" preserveAspectRatio="none" style="display:block;margin-top:4px"><polyline fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${vals.map((v,j)=>`${(j*100/(n-1)).toFixed(1)},${(h-2-v/mx*(h-4)).toFixed(1)}`).join(" ")}"/></svg>`}
+function trend(now,prev,label="vs last week"){if(!isFinite(now)||!isFinite(prev))return["",""];if(!prev&&!now)return["● steady","#ffe600"];const ch=prev?(now-prev)/prev*100:100;
+ if(ch>=10)return[`▲ up ${Math.round(ch)}% ${label}`,"#ff5c5c"];if(ch<=-10)return[`▼ down ${Math.round(-ch)}% ${label}`,"#b6ff00"];return[`● steady ${label}`,"#ffe600"]}
+async function renderInto(sel,p,fn,bare){try{const v=await p;const el=$(sel);if(el)el.innerHTML=fn(v)}catch(e){console.warn(sel,e);const el=$(sel);
+ const msg=`Couldn't reach CDC right now. <a target="_blank" rel="noopener" href="https://www.cdc.gov/respiratory-viruses/data/index.html">Open CDC data ↗</a>`;if(el)el.innerHTML=bare?msg:`<div class="card">${msg}</div>`}}
+
+/* ---- fetchers ---- */
+function fetchDaily(geo){return cached("daily_"+geo,()=>soda("vjzj-u7u8",`SELECT date,pathogen,percent_visits WHERE geography="${sq(geo)}" AND pathogen in ("COVID","Influenza","RSV") AND date>="${daysAgo(45)}" ORDER BY date ASC LIMIT 500`).then(rows=>{
+ const k={COVID:"COVID",Influenza:"Flu",RSV:"RSV"},m={Flu:[],COVID:[],RSV:[]};rows.forEach(r=>m[k[r.pathogen]].push(+r.percent_visits));return{geo,m,last:rows.length?rows[rows.length-1].date:null}}))}
+const AGES=[["0-<1 yr","👶 Babies under 1"],["1-4 yr","🧒 Ages 1–4"],["5-17 yr","🎒 Ages 5–17"],["Overall","👥 Everyone"]];
+const NETS=[["RSV-NET","RSV"],["FluSurv-NET","Flu"],["COVID-NET","COVID"]];
+function fetchKids(){return cached("kids",()=>soda("kvib-3txy",`SELECT surveillance_network,date,age_category,estimate WHERE state="Overall" AND race="All" AND sex="All" AND data_type="Weekly Rate" AND rate_type="Observed" AND age_category in (${AGES.map(a=>`"${a[0]}"`).join(",")}) AND surveillance_network in ("RSV-NET","FluSurv-NET","COVID-NET") AND date>="${daysAgo(80)}" ORDER BY date ASC LIMIT 2000`).then(rows=>{
+ const m={};rows.forEach(r=>{const k=r.surveillance_network+"|"+r.age_category;(m[k]=m[k]||new Map()).set(r.date,+r.estimate)});
+ const s={};for(const k in m)s[k]=[...m[k].entries()].sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]);
+ return{s,last:rows.reduce((a,r)=>r.date>a?r.date:a,"")}}))}
+function fetchKidsED(){return cached("kidsed",()=>soda("7xva-uux8",`SELECT week_end,pathogen,demographics_values,percent_visits WHERE demographics_type="Age Group" AND demographics_values in ("<1 year","1-4 years") AND pathogen in ("COVID-19","Influenza","RSV") AND week_end>="${daysAgo(35)}" ORDER BY week_end DESC LIMIT 60`))}
+function fetchWW(st){return cached("ww_"+st,async()=>{const w=((await soda("atcp-73re",`SELECT max(week_end) AS w WHERE state_territory="${sq(st)}"`))[0]||{}).w;if(!w)return null;
+ const rows=await soda("atcp-73re",`SELECT pathogen_target,site_wval_category,count(*) AS n WHERE state_territory="${sq(st)}" AND week_end="${String(w).slice(0,10)}" GROUP BY pathogen_target,site_wval_category`);
+ let mz=null;const ab=(ABBR[st]||"").toLowerCase();if(ab){try{const base=`state_territory="${ab}" AND pcr_target="mev_wt" AND sample_collect_date>="${daysAgo(21)}"`;
+  const [y,t]=await Promise.all([soda("akvg-8vrb",`SELECT count(distinct site) AS n WHERE ${base} AND pcr_target_detect="yes"`),soda("akvg-8vrb",`SELECT count(distinct site) AS n WHERE ${base}`)]);mz={yes:+(y[0]||{}).n||0,tot:+(t[0]||{}).n||0}}catch(e){}}
+ return{w,rows,mz}})}
+function fetchMeasles(){return cached("measles",async()=>{const B="https://www.cdc.gov/wcms/vizdata/measles/";const [y,wk,map]=await Promise.all(["MeaslesCasesYear.json","MeaslesCasesWeekly.json","MeaslesCasesMap.json"].map(f=>getJSON(B+f)));return{y,wk,map}})}
+function fetchPert(st){return cached("pert_"+st,async()=>{let yr=new Date().getFullYear(),rows=[];for(let i=0;i<2&&!rows.length;i++,yr--)rows=await soda("x9gk-5huc",`SELECT states,year,week,m1,m3,m4 WHERE label="Pertussis" AND states in ("${sq(st)}","Total") AND year="${yr}" ORDER BY sort_order DESC LIMIT 40`);return rows})}
+function measlesNums(m,st){const cy=Math.max(...m.y.data.map(r=>+r.year));const yc=y=>+((m.y.data.find(r=>+r.year===y)||{}).cases);const sc=y=>{const r=m.map.data.find(r=>r.geography===st&&+r.year===y);return r?+r.cases_calendar_year:NaN};
+ return{cy,us:yc(cy),usPrev:yc(cy-1),st:sc(cy),stPrev:sc(cy-1)}}
+
+/* ---- cards ---- */
+function dailyCard(d,icon){const cell=v=>{const s=d.m[v];if(!s.length)return `<div class="stat"><div class="mini">${v}</div><div class="n">—</div></div>`;const [t,tc]=trend(avg(s.slice(-7)),avg(s.slice(-14,-7)));
+  return `<div class="stat"><div class="mini">${VIR[v].emoji} ${v}</div><div class="n" style="color:${VIR[v].col}">${s[s.length-1].toFixed(1)}%</div><div class="trend" style="color:${tc}">${t}</div>${spark(s.slice(-28),VIR[v].col)}</div>`};
+ return `<div class="card"><h3>${icon} ${esc(d.geo)}</h3><div class="mini" style="margin-bottom:8px">Daily · through ${fmtD(d.last)}</div><div class="statgrid">${["Flu","COVID","RSV"].map(cell).join("")}</div></div>`}
+function cityCard(){return `<div class="card"><h3>🏙️ ${esc(S.settings.city)}</h3><p>CDC doesn't publish city-level daily numbers. Check your local dashboard:</p>${cityLinks().slice(0,2).map(([n,u])=>`<a class="newsitem" target="_blank" rel="noopener" href="${u}">${n} ↗</a>`).join("")}</div>`}
+function kidsCards([k,ed]){const g=(net,age)=>k.s[net+"|"+age]||[];
+ const rows=AGES.map(([age,lab])=>{const cells=NETS.map(([net,v])=>{const s=g(net,age);return{v,now:s[s.length-1],prev:s[s.length-2]}});const mx=Math.max(...cells.map(c=>c.now||0));
+  return `<tr><td class="lab">${lab}</td>${cells.map(c=>{const [t,tc]=trend(c.now,c.prev,"");return `<td class="${c.now===mx&&mx>0?"top":""}" style="color:${VIR[c.v].col}">${isFinite(c.now)?c.now.toFixed(1):"—"}<small style="color:${tc}">${t}</small></td>`}).join("")}</tr>`}).join("");
+ const b=v=>{const s=g(NETS.find(n=>n[1]===v)[0],"0-<1 yr");return s[s.length-1]};const rsv=b("RSV"),cov=b("COVID"),flu=b("Flu");
+ let call="";if(rsv>0&&cov>0)call=rsv>=cov?`👶 Babies under 1: RSV is putting <b>${(rsv/cov).toFixed(1)}×</b> as many babies in the hospital as COVID this week${rsv>=flu?", and more than flu.":"."}`:`👶 Babies under 1: COVID hospitalizations are above RSV this week (${cov.toFixed(1)} vs ${rsv.toFixed(1)} per 100k).`;
+ const wk=ed.length?ed[0].week_end:null;const er=(a,p)=>{const r=ed.find(x=>x.week_end===wk&&x.demographics_values===a&&x.pathogen===p);return r?(+r.percent_visits).toFixed(1)+"%":"—"};
+ const PM=[["RSV","RSV"],["Flu","Influenza"],["COVID","COVID-19"]];
+ return `<div class="card" style="grid-column:1/-1"><h3>🏥 Hospitalizations by age</h3><div class="mini">Per 100,000 people · week ending ${fmtD(k.last)} · U.S. (CDC RESP-NET)</div>${call?`<div class="callout">${call}</div>`:""}
+ <div style="overflow-x:auto"><table class="kidtab"><tr><th></th>${NETS.map(([,v])=>`<th style="color:${VIR[v].col}">${v}</th>`).join("")}</tr>${rows}</table></div><p class="mini">Glowing box = top virus for that age. Arrows compare with the week before. The newest week usually gets revised up as hospital records come in.</p></div>
+ <div class="card"><h3>🚑 ER visits: little ones</h3><div class="mini">% of all ER visits in each age group · U.S. · week ending ${fmtD(wk)}</div>${[["<1 year","👶 Under 1"],["1-4 years","🧒 Ages 1–4"]].map(([a,l])=>`<div style="margin:10px 0 4px;font-weight:800">${l}</div><div class="statgrid">${PM.map(([v,p])=>`<div class="stat"><div class="mini">${v}</div><div class="n" style="font-size:22px;color:${VIR[v].col}">${er(a,p)}</div></div>`).join("")}</div>`).join("")}</div>
+ <div class="card"><h3>📈 Babies under 1: 10-week trend</h3>${NETS.map(([n,v])=>`<div class="mini" style="color:${VIR[v].col};font-weight:800;margin-top:8px">${v} · ${isFinite(b(v))?b(v).toFixed(1):"—"} per 100k</div>${spark(g(n,"0-<1 yr").slice(-10),VIR[v].col,34)}`).join("")}<p class="mini">Weekly hospitalizations per 100,000 babies.</p></div>`}
+const WWCAT=[["Very Low","#3fd0ff"],["Low","#b6ff00"],["Moderate","#ffe600"],["High","#ff8a00"],["Very High","#ff3b3b"]];
+const WWP=[["SARS-CoV-2","😷 COVID"],["Influenza A virus","🤒 Flu A"],["RSV","👶 RSV"]];
+function wwCard(d){const st=S.settings.state;if(!d)return `<div class="card">No wastewater sites reporting for ${esc(st)} right now.</div>`;
+ const bars=WWP.map(([p,l])=>{const rs=d.rows.filter(r=>r.pathogen_target===p);const tot=rs.reduce((a,r)=>a+(+r.n),0);if(!tot)return"";const c=Object.fromEntries(rs.map(r=>[r.site_wval_category,+r.n]));const hi=(c.High||0)+(c["Very High"]||0);
+  return `<div style="margin:12px 0"><div class="row" style="justify-content:space-between;gap:6px"><b>${l}</b><span class="mini">${hi} of ${tot} sites High or Very High</span></div><div class="wwbar">${WWCAT.map(([k,col])=>c[k]?`<span title="${k}: ${c[k]} sites" style="width:${c[k]/tot*100}%;background:${col}"></span>`:"").join("")}</div></div>`}).join("");
+ const mz=d.mz&&d.mz.tot?`<div class="callout" style="background:${d.mz.yes?"#ff3b3b":"#b6ff00"};color:${d.mz.yes?"#fff":"#000"}">🔴 Measles virus ${d.mz.yes?`found at <b>${d.mz.yes}</b> of ${d.mz.tot} sewage sites`:`not found at any of ${d.mz.tot} sewage sites`} tested in ${esc(st)} in the last 3 weeks.</div>`:"";
+ return `<div class="card" style="grid-column:1/-1"><h3>🚽 ${esc(st)} sewage signal</h3><div class="mini">Week ending ${fmtD(d.w)}</div>${bars}<div class="row mini" style="gap:10px">${WWCAT.map(([k,col])=>`<span><span style="display:inline-block;width:12px;height:12px;background:${col};border:2px solid #000;border-radius:4px;vertical-align:middle"></span> ${k}</span>`).join("")}</div>${mz}</div>`}
+const xLast=(a,b)=>a>0&&b>0&&a>b?` <span class="pill" style="background:#ff3b3b;color:#fff">${a/b>=10?Math.round(a/b):(a/b).toFixed(1)}× last year</span>`:"";
+function measlesCard(m){const st=S.settings.state,n=measlesNums(m,st);const wk=m.wk.data.slice(-12),lw=wk[wk.length-1];
+ return `<div class="card"><h3>🔴 Measles</h3><div class="mini">CDC · updated ${esc(m.y.lastUpdated||"")}</div>
+ <div class="row" style="gap:22px;margin:10px 0;align-items:flex-start"><div><div class="mini">${esc(st)} · ${n.cy}</div><div class="big2" style="color:#ff5c5c">${num(n.st)}</div><div class="mini">${n.cy-1}: ${num(n.stPrev)}${xLast(n.st,n.stPrev)}</div></div>
+ <div><div class="mini">U.S. · ${n.cy}</div><div class="big2">${num(n.us)}</div><div class="mini">${n.cy-1}: ${num(n.usPrev)}${xLast(n.us,n.usPrev)}</div></div></div>
+ <div class="mini">U.S. new cases per week, last 12 weeks · latest: <b>${lw?num(lw.cases):"—"}</b> (week ending ${lw?fmtD(lw.week_end):"—"}; recent weeks fill in late)</div>${spark(wk.map(r=>+r.cases),"#ff5c5c",34)}
+ <a class="newsitem" target="_blank" rel="noopener" href="https://www.cdc.gov/measles/data-research/index.html">CDC measles cases & outbreaks ↗</a></div>`}
+function pertCard(rows){const st=S.settings.state,mine=rows.filter(r=>r.states===st),us=rows.filter(r=>r.states==="Total"),L=mine[0],U=us[0];
+ if(!L&&!U)return `<div class="card"><h3>😮‍💨 Whooping cough</h3><p>No CDC weekly data yet this year.</p></div>`;
+ const yoy=(a,b)=>{a=+a;b=+b;if(!b)return"";const ch=Math.round((a-b)/b*100);return ` <span class="pill" style="background:${ch>0?"#ff3b3b":"#b6ff00"};color:${ch>0?"#fff":"#000"}">${ch>0?"▲":"▼"} ${Math.abs(ch)}% vs this time last year</span>`};
+ const R=L||U;
+ return `<div class="card"><h3>😮‍💨 Whooping cough</h3><div class="mini">CDC NNDSS · ${R.year} week ${R.week} · provisional</div>
+ <div class="row" style="gap:22px;margin:10px 0;align-items:flex-start">${L?`<div><div class="mini">${esc(st)} · this year</div><div class="big2" style="color:#ffe600">${num(L.m3)}</div><div class="mini">${num(L.m1)} new this week${yoy(L.m3,L.m4)}</div></div>`:""}
+ ${U?`<div><div class="mini">U.S. · this year</div><div class="big2">${num(U.m3)}</div><div class="mini">${num(U.m1)} new this week${yoy(U.m3,U.m4)}</div></div>`:""}</div>
+ ${L?`<div class="mini">${esc(st)} new cases per week, last 12 weeks</div>${spark(mine.slice(0,12).reverse().map(r=>+r.m1||0),"#ffe600",34)}`:""}
+ <p class="mini">Babies under 2 months are too young for DTaP. Tdap in every pregnancy is their shield.</p>
+ <a class="newsitem" target="_blank" rel="noopener" href="https://www.cdc.gov/pertussis/php/surveillance/index.html">CDC whooping cough data ↗</a></div>`}
+
+/* ---- loaders ---- */
+function stamp(){const c=$("#checked");if(c)c.textContent=`Checked ${new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})} · auto-refreshes every ${REFRESH_MIN} min`}
+function loadLive(force){if(force)clearLive();LAST_CHECK=Date.now();const st=S.settings.state;
+ renderInto("#pulse",Promise.all([fetchDaily(st),fetchDaily("United States")]),([a,b])=>dailyCard(a,"🗺️")+dailyCard(b,"🇺🇸")+cityCard());
+ renderInto("#kids",Promise.all([fetchKids(),fetchKidsED().catch(()=>[])]),kidsCards);
+ renderInto("#ww",fetchWW(st),wwCard);
+ renderInto("#measles",fetchMeasles(),measlesCard);
+ renderInto("#pert",fetchPert(st),pertCard);stamp()}
+function loadPulse(force){if(force)clearLive();LAST_CHECK=Date.now();const st=S.settings.state;
+ renderInto("#pulse_home",Promise.allSettled([fetchDaily(st),fetchKids(),fetchMeasles()]),([d,k,m])=>{let h="";
+  if(d.status==="fulfilled"){const x=d.value;h+=["Flu","COVID","RSV"].map(v=>{const s=x.m[v];if(!s.length)return"";const [t,tc]=trend(avg(s.slice(-7)),avg(s.slice(-14,-7)),"");return `<div class="pulse"><b style="color:${VIR[v].col}">${VIR[v].emoji} ${v}</b><span>${s[s.length-1].toFixed(1)}% of ER visits</span><span style="color:${tc}">${t}</span></div>`}).join("")+`<div class="mini" style="margin-bottom:6px">${esc(st)} · daily · through ${fmtD(x.last)}</div>`}
+  if(k.status==="fulfilled"){const s=k.value.s;const top=NETS.map(([n,v])=>{const a=s[n+"|0-<1 yr"]||[];return[v,a[a.length-1]]}).filter(x=>isFinite(x[1])).sort((a,b)=>b[1]-a[1]);if(top.length)h+=`<div class="pulse"><b>👶 Babies</b><span>${top.map(([v,n])=>`<span style="color:${VIR[v].col}">${v} ${n.toFixed(1)}</span>`).join(" · ")}</span></div><div class="mini" style="margin-bottom:6px">Hospitalized per 100k babies under 1, latest week</div>`}
+  if(m.status==="fulfilled"){const n=measlesNums(m.value,st);h+=`<div class="pulse"><b style="color:#ff5c5c">🔴 Measles</b><span>${num(n.st)} cases in ${esc(st)} this year${xLast(n.st,n.stPrev)}</span></div>`}
+  return h||"Couldn't reach CDC right now."},true)}
+setInterval(()=>{const p=(location.hash||"#home").slice(1)||"home";if(p==="intel")loadLive(true);else if(p==="home")loadPulse(true)},REFRESH_MIN*6e4);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible"||Date.now()-LAST_CHECK<REFRESH_MIN*6e4)return;const p=(location.hash||"#home").slice(1)||"home";if(p==="intel")loadLive(true);else if(p==="home")loadPulse(true)});
 
 /* ===================== GAMES ===================== */
 let GT=[],GRAF=null;
