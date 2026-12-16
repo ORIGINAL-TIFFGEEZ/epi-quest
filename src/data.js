@@ -355,11 +355,14 @@ const BADGES = {
  herd:["🐑","Herd Hero","Stopped an outbreak in the simulator"],
  myth:["🧯","Myth Buster","Busted 10 myths"],
  formula:["🧮","Formula Ace","Scored 10+ in Formula Sprint"],
- reader:["📚","Disease Nerd","Opened all 9 disease files"],
+ reader:["📚","Disease Nerd","Opened every disease file"],
  talker:["🗣️","Parent Whisperer","Scored 130+ trust in Parent Talk"],
  career:["🎓","Career Moves","Started a cert or membership"],
  focus:["⏱️","Locked In","Finished a focus sprint"],
  streak3:["📅","3-Day Streak","Played 3 days in a row"],
  memory:["🧠","Total Recall","Cleared a memory board"],
- whoami:["❓","Who Am I Pro","Guessed 5 diseases"]
+ whoami:["❓","Who Am I Pro","Guessed 5 diseases"],
+ petri5:["🧫","Lab Rat","Collected 5 petri dish microbes"],
+ petriAll:["🔬","Full Collection","Collected every petri dish microbe"],
+ evolve:["🧬","It's Alive!","Evolved your pet germ to Superbug"]
 };

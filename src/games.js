@@ -22,8 +22,8 @@ const GAMES=[
 ];
 function startGame(id){stopAll();const g=GAMES.find(x=>x.id===id);if(!g)return;bump("games");badge("first");g.run()}
 function endScreen(id,score,xp,msg){stopAll();const g=GAMES.find(x=>x.id===id);const prev=S.best[id];const isBest=prev==null||score>prev;if(isBest){S.best[id]=score;save()}
- addXP(xp);confetti(isBest?200:90);sfx("level");
- modal(`<div style="text-align:center"><div style="font-size:80px;animation:wob 2s infinite">${g.icon}</div><h2>${g.name}</h2><div class="score" style="font-size:54px;color:var(--yellow)">${score}</div>${isBest?'<div class="combo">🏆 NEW PERSONAL BEST!</div>':`<div class="mini">Best: ${prev}</div>`}<p style="margin:12px 0;font-size:18px">${msg||""}</p><div class="score" style="color:var(--lime)">+${xp} XP</div>
+ const c0=S.canes||0;addXP(xp);if(isBest&&prev!=null)S.canes+=5;save();renderHeader();const won=S.canes-c0;confetti(isBest?200:90);sfx("level");
+ modal(`<div style="text-align:center"><div style="font-size:80px;animation:wob 2s infinite">${g.icon}</div><h2>${g.name}</h2><div class="score" style="font-size:54px;color:var(--yellow)">${score}</div>${isBest?'<div class="combo">🏆 NEW PERSONAL BEST!</div>':`<div class="mini">Best: ${prev}</div>`}<p style="margin:12px 0;font-size:18px">${msg||""}</p><div class="score" style="color:var(--lime)">+${xp} XP <span style="color:#ff5c7a">+${won} 🍬</span></div><div class="mini"><a href="#shop" onclick="closeModal()">Spend candy canes in the Germ Shop →</a></div>
  <div class="row" style="justify-content:center;margin-top:16px"><button class="btn pink" onclick="startGame('${id}')">🔁 Again</button><button class="btn cyan" onclick="startGame(pick(GAMES.filter(x=>x.id!=='${id}')).id)">🎲 Surprise me</button><button class="btn ghost" onclick="closeModal()">Done</button></div></div>`)}
 function headHTML(g,extra=""){return `<div class="gamehead"><span style="font-size:36px">${g.icon}</span><h2 style="font-size:22px">${g.name}</h2>${extra}</div>`}
 function comboFx(c){if(c===5)badge("combo5");if(c===10)badge("combo10")}

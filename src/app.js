@@ -11,13 +11,13 @@ let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"))}ca
 S.settings=Object.assign({},DEF.settings,S.settings);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
-function touchDay(){const t=today();if(S.lastDay===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.lastDay===y?S.streak+1:1;S.lastDay=t;S.day={date:t,games:0,correct:0,formula:0,myth:0,read:0};if(S.streak>=3)badge("streak3");save()}
+function touchDay(){const t=today();if(S.lastDay===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.lastDay===y?S.streak+1:(S.lastDay&&S.freeze>0)?(S.freeze--,S.streak+1):1;S.lastDay=t;S.day={date:t,games:0,correct:0,formula:0,myth:0,read:0};if(S.streak>=3)badge("streak3");save()}
 function bump(k,n=1){touchDay();S.day[k]=(S.day[k]||0)+n;S.stats[k]=(S.stats[k]||0)+n;save();renderHeader()}
 
 /* levels: level L needs 150*L*(L+1)/2 xp */
 const need=l=>75*l*(l+1);
 function levelOf(xp){let l=0;while(xp>=need(l+1))l++;return l}
-function addXP(n,el){const before=levelOf(S.xp);S.xp+=n;save();renderHeader();
+function addXP(n,el){const before=levelOf(S.xp);S.xp+=n;S.canes=(S.canes||0)+Math.ceil(n/5);save();renderHeader();
  const f=document.createElement("div");f.className="xpfloat";f.textContent="+"+n+" XP";
  const r=el&&el.getBoundingClientRect?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2};
  f.style.left=(r.left+(r.width||0)/2-40)+"px";f.style.top=(r.top)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),1100);
@@ -25,25 +25,24 @@ function addXP(n,el){const before=levelOf(S.xp);S.xp+=n;save();renderHeader();
 function badge(id){if(S.badges.includes(id))return;S.badges.push(id);save();const b=BADGES[id];setTimeout(()=>{toast(b[0]+" Badge unlocked: "+b[1]);sfx("level");confetti(80)},400)}
 
 /* sound */
-let AC;function sfx(t){if(!S.settings.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq={right:[[660,.07],[880,.1]],wrong:[[220,.18]],level:[[523,.08],[659,.08],[784,.08],[1046,.2]],click:[[440,.03]],tick:[[1200,.02]]}[t]||[[440,.05]];let tt=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=t==="wrong"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.08,tt);g.gain.exponentialRampToValueAtTime(.001,tt+d);o.connect(g);g.connect(AC.destination);o.start(tt);o.stop(tt+d);tt+=d})}catch(e){}}
+let AC;function sfx(t){if(!S.settings.sound)return;if(t==="wrong"&&eq("sneeze"))return sneeze();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq={right:[[660,.07],[880,.1]],wrong:[[220,.18]],level:[[523,.08],[659,.08],[784,.08],[1046,.2]],click:[[440,.03]],tick:[[1200,.02]]}[t]||[[440,.05]];let tt=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=t==="wrong"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.08,tt);g.gain.exponentialRampToValueAtTime(.001,tt+d);o.connect(g);g.connect(AC.destination);o.start(tt);o.stop(tt+d);tt+=d})}catch(e){}}
 
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2700)}
 
 /* confetti */
 let cParts=[],cRun=false;
-function confetti(n=120){const c=$("#confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const cols=["#ff2e88","#00e5ff","#b6ff00","#ffe600","#ff8a00","#7c4dff"];
+function confetti(n=120){const c=$("#confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const cols=eq("snot")?["#9be22d","#6fbf1a","#c8f25a","#e8ff9e","#4f9a12"]:xmasOn()?["#ff2e4d","#fff","#0fd16f","#ffe600","#ff2e88"]:["#ff2e88","#00e5ff","#b6ff00","#ffe600","#ff8a00","#7c4dff"];const snot=eq("snot");
  for(let i=0;i<n;i++)cParts.push({x:innerWidth/2+rnd(-80,80),y:innerHeight/3,vx:(Math.random()-.5)*16,vy:Math.random()*-14-4,s:rnd(6,12),c:pick(cols),r:Math.random()*6,vr:(Math.random()-.5)*.4,l:120});
- if(cRun)return;cRun=true;(function loop(){x.clearRect(0,0,c.width,c.height);cParts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.vx*=.99;p.r+=p.vr;p.l--;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});cParts=cParts.filter(p=>p.l>0&&p.y<c.height+20);if(cParts.length)requestAnimationFrame(loop);else{cRun=false;x.clearRect(0,0,c.width,c.height)}})()}
+ if(cRun)return;cRun=true;(function loop(){x.clearRect(0,0,c.width,c.height);cParts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.vx*=.99;p.r+=p.vr;p.l--;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(snot){x.beginPath();x.ellipse(0,0,p.s*.7,p.s*.5,0,0,7);x.fill()}else x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});cParts=cParts.filter(p=>p.l>0&&p.y<c.height+20);if(cParts.length)requestAnimationFrame(loop);else{cRun=false;x.clearRect(0,0,c.width,c.height)}})()}
 
 /* background viruses */
-function bgfx(){const g=$("#bgfx"),em=["🦠","🧬","💉","🧫","🫁","🔬","🦇","📊","🧪"];for(let i=0;i<16;i++){const b=document.createElement("div");b.className="bug";b.textContent=pick(em);b.style.left=rnd(0,95)+"vw";b.style.fontSize=rnd(26,70)+"px";b.style.animationDuration=rnd(22,48)+"s";b.style.animationDelay=-rnd(0,40)+"s";g.appendChild(b)}}
 
 /* ===================== HEADER / NAV ===================== */
 const TABS=[["home","🏠","Home"],["intel","📡","Intel"],["diseases","🦠","Diseases"],["games","🎮","Games"],["formulas","🧮","Formulas"],["vaccines","💉","Vaccines"],["career","🎓","Career"]];
 function renderHeader(){const l=levelOf(S.xp),lo=need(l),hi=need(l+1);
  $("#hdr").innerHTML=`<div class="logo" onclick="go('home')">EPI QUEST</div>
- <div class="xpbox"><div class="lvl">LV ${l+1}</div><div style="flex:1"><div class="mini" style="margin-bottom:2px">${LEVELS[Math.min(l,LEVELS.length-1)]} · ${S.xp} XP</div><div class="xpbar"><div class="xpfill" style="width:${Math.min(100,(S.xp-lo)/(hi-lo)*100)}%"></div></div></div></div>
- <div class="chip" title="Daily streak">🔥 ${S.streak||0}</div><div class="chip" title="Badges">🏅 ${S.badges.length}</div>
+ <div class="xpbox"><div class="lvl">LV ${l+1}</div><div style="flex:1"><div class="mini" style="margin-bottom:2px">${esc(S.title||LEVELS[Math.min(l,LEVELS.length-1)])} · ${S.xp} XP</div><div class="xpbar"><div class="xpfill" style="width:${Math.min(100,(S.xp-lo)/(hi-lo)*100)}%"></div></div></div></div>
+ <div class="chip" title="Daily streak">🔥 ${S.streak||0}</div><div class="chip" title="Badges">🏅 ${S.badges.length}</div><div class="chip" onclick="go('shop')" style="cursor:pointer" title="Candy canes: spend them in the Germ Shop">🍬 ${S.canes||0}</div>
  <div class="chip focusring" id="focus" onclick="focusSprint()" style="cursor:pointer" title="10-minute focus sprint">${focusLabel()}</div>
  <button class="iconbtn" onclick="toggleSound()" title="Sound">${S.settings.sound?"🔊":"🔇"}</button>`}
 function toggleSound(){S.settings.sound=!S.settings.sound;save();renderHeader()}
@@ -64,10 +63,11 @@ const QUESTS=[["games",2,"Play 2 games"],["correct",15,"Get 15 answers right"],[
 function dailyQuests(){touchDay();const d=new Date().getDate();return [QUESTS[d%5],QUESTS[(d+2)%5],QUESTS[(d+4)%5]]}
 const PAGES={
 home(){const q=dailyQuests();const hr=new Date().getHours();const hi=hr<12?"Good morning":hr<17?"Hey":"Good evening";
- return `<div class="hero"><div class="bigemoji">🦠</div><div class="mini" style="color:#fff">${hi}, Tiff 👋🏾</div><div class="big">Ready to outsmart some pathogens?</div><p style="margin:8px 0 14px;max-width:560px">Short games. Big brain. Pick anything — or let the wheel decide.</p>
- <div class="row"><button class="btn" onclick="openWheel()">🎡 Spin the Wheel</button><button class="btn cyan" onclick="startGame('sprint')">⚡ 60-sec Formula Sprint</button><button class="btn lime" onclick="go('intel')">📡 Today's Intel</button></div></div>
+ return `<div class="hero"><div class="bigemoji">${xmasOn()?"🎄":"🦠"}</div><div class="mini" style="color:#fff">${xmasOn()?"Happy holidays":hi}, Tiff 👋🏾</div><div class="big">Ready to outsmart some pathogens?</div><p style="margin:8px 0 14px;max-width:560px">Short games. Big brain. Pick anything — or let the wheel decide.</p>
+ <div class="row"><button class="btn" onclick="openWheel()">🎡 Spin the Wheel</button><button class="btn pink" onclick="go('shop')">🍬 Germ Shop</button><button class="btn cyan" onclick="startGame('sprint')">⚡ 60-sec Formula Sprint</button><button class="btn lime" onclick="go('intel')">📡 Today's Intel</button></div></div>
  <div class="grid">
  <div class="card"><h3>📡 Today's Pulse</h3><div id="pulse_home">Loading live CDC data… 🛰️</div><button class="btn sm lime" style="margin-top:8px" onclick="go('intel')">Full Intel →</button></div>
+ <div class="card"><h3>🐾 Pet Germ</h3><div class="petbox">${petHTML()}</div></div>
  <div class="card"><h3>🎯 Daily Quests</h3>${q.map(([k,n,t])=>{const v=Math.min(n,S.day[k]||0);return `<div class="quest ${v>=n?"done":""}"><div class="ck">${v>=n?"✓":""}</div><div class="qt" style="flex:1">${t}</div><div class="mini">${v}/${n}</div></div>`}).join("")}<p class="mini" style="margin-top:8px">New quests every day. Keep your 🔥 streak alive.</p></div>
  <div class="card"><h3>🧠 Quick Fact</h3><div id="qfact" style="font-size:18px;min-height:96px"></div><button class="btn sm violet" onclick="newFact()">Another one</button></div>
  <div class="card"><h3>🏅 Badges</h3><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">${Object.entries(BADGES).map(([k,b])=>`<div class="badge ${S.badges.includes(k)?"":"off"}" title="${b[1]}: ${b[2]}" style="padding:4px"><div class="e" style="font-size:24px">${b[0]}</div></div>`).join("")}</div><p class="mini" style="margin-top:8px">${S.badges.length}/${Object.keys(BADGES).length} unlocked · hover for details</p></div>
@@ -77,7 +77,7 @@ home(){const q=dailyQuests();const hr=new Date().getHours();const hi=hr<12?"Good
  <div style="text-align:center;margin-top:18px"><button class="btn pink" onclick="go('games')">See all ${GAMES.length} games →</button></div>
  <div class="sec disp">Settings</div>
  <div class="card"><div class="row"><label>My city <input id="setCity" value="${esc(S.settings.city)}" style="width:170px"></label>
- <label>My state <select id="setState">${STATES.map(s=>`<option ${s===S.settings.state?"selected":""}>${s}</option>`).join("")}</select></label>
+ <label>My state <select id="setState">${STATES.map(s=>`<option ${s===S.settings.state?"selected":""}>${s}</option>`).join("")}</select></label><label><input type="checkbox" ${xmasOn()?"checked":""} onchange="S.settings.xmas=this.checked;save();applyTheme();route()"> 🎄 Holiday theme</label>
  <button class="btn sm lime" onclick="saveSettings()">Save</button><button class="btn sm ghost" onclick="resetAll()">Reset progress</button></div><p class="mini" style="margin-top:6px">Your progress saves on this device/browser.</p></div>`},
 intel(){const st=S.settings.state,c=S.settings.city;
  return `<h1 class="h1">📡 Intel Room</h1><p class="sub">What's happening in ${esc(c)}, ${esc(st)}, the U.S. and the world — live from CDC & WHO.</p>
@@ -104,7 +104,7 @@ diseases(){return `<h1 class="h1">🦠 Disease Files</h1><p class="sub">Your ${D
  <div class="grid">${DISEASES.map(d=>`<div class="card click" onclick="openDisease('${d.id}')" style="border-color:#000;background:linear-gradient(160deg,${d.color}33,var(--card) 60%)"><div class="dz">${d.emoji}</div><h3 style="color:${d.color}">${d.name}</h3><span class="tag" style="background:${d.color}">${d.type}</span><p class="mini" style="margin-top:6px">${d.oneLiner}</p>${S.read.includes(d.id)?'<div class="pill status-Done" style="position:absolute;right:12px;top:12px">✓ read</div>':""}</div>`).join("")}</div>
  <div class="sec disp">Test yourself</div><div class="grid">${GAMES.filter(g=>["whoami","transmission","memory"].includes(g.id)).map(gameCard).join("")}</div>`},
 games(){const cats=[["Epidemiology & Biostats",["sprint","outbreak","herd","design","bias","memory"]],["Program Planning & Community",["logic","smart","sem","services","prevention"]],["Diseases & Vaccines",["whoami","transmission","mythfact","parent"]]];
- return `<h1 class="h1">🎮 Game Arcade</h1><p class="sub">Every game is short (2–5 min). Bored? Hit the orange button and switch.</p><div class="row" style="margin-bottom:6px"><button class="btn" onclick="openWheel()">🎡 Can't choose? Spin!</button></div>
+ return `<h1 class="h1">🎮 Game Arcade</h1><p class="sub">Every game is short (2–5 min). Bored? Hit the orange button and switch.</p><div class="row" style="margin-bottom:6px"><button class="btn" onclick="openWheel()">🎡 Can't choose? Spin!</button><button class="btn pink" onclick="go('shop')">🍬 Spend candy canes (${S.canes||0})</button></div>
  ${cats.map(([n,ids])=>`<div class="sec disp">${n}</div><div class="grid">${ids.map(id=>gameCard(GAMES.find(g=>g.id===id))).join("")}</div>`).join("")}`},
 formulas(){const cats=[...new Set(FORMULAS.map(f=>f.cat))];
  return `<h1 class="h1">🧮 Formula Lab</h1><p class="sub">Every formula you need, with a live calculator. Change the numbers and watch the answer update.</p>
@@ -162,7 +162,7 @@ function openDisease(id){const d=DISEASES.find(x=>x.id===id);if(!S.read.includes
 /* modal */
 let onClose=null;
 function modal(html,cb){$("#modal").classList.add("on");$("#mbox").innerHTML=`<button class="close" onclick="closeModal()">✕</button>`+html;onClose=cb||null;$("#modal").scrollTop=0}
-function closeModal(){$("#modal").classList.remove("on");$("#mbox").innerHTML="";if(onClose){const c=onClose;onClose=null;c()}stopAll();if(["home","games","diseases",""].includes(location.hash.slice(1)))route()}
+function closeModal(){$("#modal").classList.remove("on");$("#mbox").innerHTML="";if(onClose){const c=onClose;onClose=null;c()}stopAll();if(["home","games","diseases","shop",""].includes(location.hash.slice(1)))route()}
 
 /* wheel */
 function openWheel(){const items=shuffle(GAMES).slice(0,8);const cols=["#ff2e88","#00e5ff","#b6ff00","#ffe600","#ff8a00","#7c4dff","#00ffa3","#ff3b3b"];
